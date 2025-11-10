@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  db:
+    image: mongo:latest
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongo
+      MONGO_INITDB_ROOT_PASSWORD: mongo
+      MONGO_INITDB_DATABASE: mcp_catalog
+    ports:
+      - "27018:27017"
+    volumes:
+      - db_data:/var/lib/mongo/data
+
+volumes:
+  db_data:
