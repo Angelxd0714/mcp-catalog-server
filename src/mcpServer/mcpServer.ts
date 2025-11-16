@@ -204,7 +204,6 @@ class McpServer {
     });
   }
 
-  // ✅ Método único para manejar StreamableHTTP (GET y POST)
   public async handleStreamableHttp(req: Request, res: Response) {
     const sessionId =
       (req.query.sessionId as string) || `session-${Date.now()}`;
