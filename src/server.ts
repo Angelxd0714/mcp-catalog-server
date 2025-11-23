@@ -5,7 +5,7 @@ import McpServer from "./mcpServer/mcpServer";
 import { seedDatabase } from "./data/seed";
 
 const app = express();
-const port = 3000;
+const port = 3500;
 
 // CORS
 app.use(

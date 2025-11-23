@@ -1,17 +1,12 @@
 version: "3.8"
 
 services:
-  db:
-    image: mongo:latest
-    restart: unless-stopped
-    environment:
-      MONGO_INITDB_ROOT_USERNAME: mongo
-      MONGO_INITDB_ROOT_PASSWORD: mongo
-      MONGO_INITDB_DATABASE: mcp_catalog
+  server:
+    build: .
+    restart: always
     ports:
-      - "27018:27017"
-    volumes:
-      - db_data:/var/lib/mongo/data
+      - "3500:3500"
+    environment:
+      MONGO_URI: mongodb://mongo:mongo@db:27017/mcp_catalog
 
-volumes:
-  db_data:
+    command: sh -c "node dist/server.js & sleep 10 && npx @modelcontextprotocol/inspector node dist/server.js && wait"
